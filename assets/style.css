@@ -1,0 +1,126 @@
+/* =======================================
+   eVoting • Tema Hijau Elegan untuk SMA ISLAM AL MARUF
+   ======================================= */
+:root{
+  --bg:#07140c;             /* dasar gelap kehijauan */
+  --surface:#0b1d13;        /* panel */
+  --muted:#94a3b8;          /* teks sekunder */
+  --text:#e6f6eb;           /* teks utama */
+  --primary:#16a34a;        /* hijau utama */
+  --primary-2:#22c55e;      /* hijau terang (gradasi) */
+  --accent:#86efac;         /* aksen hijau lembut */
+  --danger:#ef4444;         /* merah untuk aksi berbahaya */
+  --card: #0b1a12;
+  --shadow: 0 10px 30px rgba(0,0,0,.45);
+  --radius: 14px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color:var(--text);
+  background:
+    radial-gradient(1000px 500px at 10% -10%, rgba(34,197,94,.18), transparent 60%),
+    radial-gradient(900px 420px at 110% 10%, rgba(22,163,74,.22), transparent 60%),
+    linear-gradient(180deg, #07140c, #08130f 45%, #06120c 100%);
+  background-attachment: fixed;
+  line-height:1.6;
+}
+
+.container{max-width:1080px;margin:0 auto;padding:24px}
+.nav{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 24px;margin:16px auto 0;max-width:1080px;
+  border:1px solid rgba(134,239,172,.16);border-radius:var(--radius);
+  background:linear-gradient(180deg, rgba(134,239,172,.06), rgba(255,255,255,.02));
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow);
+}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.4px}
+.brand img{width:38px;height:38px;border-radius:8px;border:1px solid rgba(134,239,172,.25);background:#0e2016}
+.brand span{font-size:18px}
+.brand small{display:block;color:#a7f3d0;font-weight:600;opacity:.95;letter-spacing:.2px}
+
+.nav a{color:var(--text);text-decoration:none;opacity:.9}
+.nav a:hover{opacity:1}
+
+.hero{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;margin-top:40px
+}
+.card{
+  background: linear-gradient(180deg, rgba(134,239,172,.05), rgba(255,255,255,.01));
+  border:1px solid rgba(134,239,172,.12);
+  border-radius:var(--radius);
+  box-shadow: var(--shadow);
+}
+.card .card-body{padding:24px}
+h1{font-size:42px; line-height:1.15;margin:0 0 10px}
+.lead{color:#cdeed8;font-size:17px;margin:4px 0 18px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  appearance:none;border:none;border-radius:12px;padding:12px 16px;
+  font-weight:700;cursor:pointer;transition: transform .05s ease, box-shadow .2s;
+  box-shadow: 0 8px 20px rgba(0,0,0,.25);
+}
+.btn:active{transform: translateY(1px)}
+.btn-primary{background: linear-gradient(90deg, var(--primary), var(--primary-2));color:#06210f}
+.btn-primary{color:#06210f}
+.btn-secondary{background: #0c1f15;color:#d1fae5;border:1px solid rgba(134,239,172,.28)}
+.btn-danger{background: linear-gradient(90deg, #ef4444, #f97316);color:white}
+.btn-ghost{background: transparent;border:1px dashed rgba(134,239,172,.30);color:#d1fae5}
+
+.grid{display:grid;gap:16px}
+.grid-3{grid-template-columns: repeat(3,1fr)}
+.grid-2{grid-template-columns: repeat(2,1fr)}
+
+.form{display:grid;gap:12px}
+.input, .select, textarea{
+  width:100%;padding:12px 14px;border-radius:10px;background:#0a1c13;
+  border:1px solid rgba(134,239,172,.22);color:var(--text);outline:none;
+}
+.input:focus, .select:focus, textarea:focus{border-color:var(--primary-2); box-shadow:0 0 0 3px rgba(34,197,94,.18)}
+
+.table{width:100%;border-collapse:collapse;font-size:14px}
+.table th,.table td{padding:12px 14px;border-bottom:1px solid rgba(134,239,172,.16);text-align:left}
+.table th{color:#bbf7d0;font-weight:800;background:#0b1f15}
+.badge{padding:6px 10px;border-radius:999px;font-size:12px;border:1px solid rgba(134,239,172,.25);background:#0c2016}
+.badge-success{border-color:rgba(34,197,94,.5);color:#052e18;background:rgba(134,239,172,.55)}
+.badge-muted{color:#e2f7eb}
+
+.footer{opacity:.85;text-align:center;margin:36px 0;color:#bdf5cf}
+
+.card-center{display:flex;align-items:center;justify-content:center;padding:22px}
+.illus{
+  min-height:280px;
+  background: radial-gradient(200px 120px at 20% 20%, rgba(34,197,94,.24), transparent 40%),
+              radial-gradient(240px 140px at 80% 40%, rgba(16,185,129,.22), transparent 40%),
+              conic-gradient(from 180deg at 50% 50%, rgba(255,255,255,.04), transparent);
+  border-radius:var(--radius);
+  border:1px dashed rgba(134,239,172,.20);
+}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{padding:16px;border-radius:12px;background:#0c2016;border:1px solid rgba(134,239,172,.18)}
+.kpi .label{color:#86efac;font-size:12px}
+.kpi .value{font-size:22px;font-weight:900;margin-top:4px}
+
+.card-list{display:grid;grid-template-columns: repeat(auto-fit, minmax(240px,1fr));gap:16px}
+.candidate{
+  padding:16px;border-radius:12px;background:#0c2016;border:1px solid rgba(134,239,172,.18);
+  display:flex;gap:14px;align-items:center
+}
+.candidate img{width:60px;height:60px;border-radius:10px;object-fit:cover;border:1px solid rgba(134,239,172,.25)}
+
+.progress{height:14px;border-radius:999px;background:#0a1d14;border:1px solid rgba(134,239,172,.22);overflow:hidden}
+.progress > div{height:100%;background:linear-gradient(90deg, var(--primary), var(--primary-2))}
+
+.alert{padding:12px 14px;border-radius:10px;border:1px solid rgba(134,239,172,.22);background:#0c2016}
+.alert-success{border-color:rgba(34,197,94,.5);background:rgba(16,185,129,.20)}
+.alert-danger{border-color:rgba(239,68,68,.4);background:rgba(239,68,68,.12)}
+
+@media (max-width: 860px){
+  .hero{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+}

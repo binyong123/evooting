@@ -1,0 +1,249 @@
+<!--
+E-Voting Website
+Place this folder in htdocs and open index.html in browser (XAMPP)
+This is a single-file prototype with basic PHP-like behavior simulated.
+For full backend you'd need PHP + MySQL. This demo uses localStorage for demo.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>E-Voting - SMAN ISLAM AL MARUF</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0f172a;--card:#0b1220;--accent:#10b981;--muted:#94a3b8;--glass:rgba(255,255,255,0.04)}
+    *{box-sizing:border-box;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial}
+    body{margin:0;background:linear-gradient(180deg,#071127 0%, #081224 50%, #041018 100%);color:#e6eef8}
+    .container{max-width:1100px;margin:36px auto;padding:20px}
+    .header{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:52px;height:52px;background:linear-gradient(135deg,var(--accent),#06b6d4);border-radius:12px;display:grid;place-items:center;font-weight:800;color:#04202a}
+    h1{font-size:20px;margin:0}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:14px;padding:18px;box-shadow:0 6px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.04)}
+    .layout{display:grid;grid-template-columns:260px 1fr;gap:20px;margin-top:18px}
+    .sidebar{padding:16px}
+    .nav{display:flex;flex-direction:column;gap:10px}
+    .nav button{background:transparent;border-radius:10px;border:1px solid rgba(255,255,255,0.03);padding:10px 12px;color:var(--muted);text-align:left;cursor:pointer}
+    .nav button.active{background:linear-gradient(90deg,rgba(16,185,129,0.12),rgba(6,182,212,0.06));color:#e6fff8;border:1px solid rgba(16,185,129,0.18)}
+    .main{padding:16px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+    .stat{padding:14px;border-radius:12px;background:var(--glass);border:1px solid rgba(255,255,255,0.03)}
+    .candidates{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .candidate{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);text-align:center}
+    .candidate img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;border:none;background:var(--accent);color:#04202a;font-weight:600;cursor:pointer}
+    .muted{color:var(--muted);font-size:13px}
+    .form-row{display:flex;gap:10px;align-items:center}
+    input[type="text"],input[type="password"],select{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:8px;color:inherit;width:100%}
+    footer{margin-top:24px;text-align:center;color:var(--muted)}
+    @media(max-width:900px){.layout{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.candidates{grid-template-columns:repeat(2,1fr)} }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">
+        <div class="logo">EV</div>
+        <div>
+          <h1>E-Voting SMAN ISLAM AL MARUF</h1>
+          <div class="muted">Sistem Pemilihan Online - Aman & Transparan</div>
+        </div>
+      </div>
+      <div class="card" style="display:flex;gap:12px;align-items:center">
+        <div class="muted">User: <strong id="userName">Tamu</strong></div>
+        <button class="btn" id="loginBtn">Masuk / Daftar</button>
+      </div>
+    </div>
+
+    <div class="layout">
+      <aside class="sidebar card">
+        <div style="font-weight:700;margin-bottom:12px">Menu</div>
+        <div class="nav" role="tablist">
+          <button class="active" data-page="home">Dashboard</button>
+          <button data-page="vote">Pilih Kandidat</button>
+          <button data-page="results">Hasil</button>
+          <button data-page="voters">Daftar Pemilih</button>
+          <button data-page="settings">Pengaturan</button>
+        </div>
+      </aside>
+
+      <main class="main card" id="pageContent">
+        <!-- Home -->
+        <section id="home" class="page" style="display:block">
+          <div class="grid">
+            <div class="stat">
+              <div class="muted">Total Pemilih</div>
+              <div style="font-size:20px;font-weight:700" id="totalVoters">0</div>
+            </div>
+            <div class="stat">
+              <div class="muted">Sudah Memilih</div>
+              <div style="font-size:20px;font-weight:700" id="votedCount">0</div>
+            </div>
+            <div class="stat">
+              <div class="muted">Sisa Pemilih</div>
+              <div style="font-size:20px;font-weight:700" id="remaining">0</div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:12px;display:flex;justify-content:space-between;align-items:center">
+            <div style="font-weight:700">Kandidat</div>
+            <div class="muted">Pemilihan periode 2025</div>
+          </div>
+
+          <div class="candidates" id="candidates">
+            <!-- Candidate cards injected by JS -->
+          </div>
+        </section>
+
+        <!-- Vote -->
+        <section id="vote" class="page" style="display:none">
+          <div style="font-weight:700;margin-bottom:8px">Pilih Kandidat</div>
+          <div class="muted" style="margin-bottom:12px">Pilih satu kandidat untuk memberi suara Anda.</div>
+          <div id="voteList" class="candidates"></div>
+        </section>
+
+        <!-- Results -->
+        <section id="results" class="page" style="display:none">
+          <div style="font-weight:700;margin-bottom:8px">Hasil Pemilihan</div>
+          <div class="muted" style="margin-bottom:12px">Hasil real-time berdasarkan data lokal (demo).</div>
+          <div id="resultsList"></div>
+        </section>
+
+        <!-- Voters -->
+        <section id="voters" class="page" style="display:none">
+          <div style="font-weight:700;margin-bottom:8px">Daftar Pemilih</div>
+          <div class="muted" style="margin-bottom:12px">Kelola daftar pemilih (demo lokal).</div>
+          <div style="margin-bottom:8px">
+            <div class="form-row">
+              <input id="voterName" placeholder="Nama pemilih" />
+              <button class="btn" id="addVoter">Tambah</button>
+            </div>
+          </div>
+          <div id="voterList"></div>
+        </section>
+
+        <!-- Settings -->
+        <section id="settings" class="page" style="display:none">
+          <div style="font-weight:700;margin-bottom:8px">Pengaturan</div>
+          <div class="muted" style="margin-bottom:12px">Atur periode dan opsi lain (demo).</div>
+          <div class="form-row" style="margin-bottom:12px">
+            <input id="period" placeholder="Periode (contoh: 2025)" />
+            <button class="btn" id="saveSettings">Simpan</button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <footer class="muted">© 2025 E-Voting SMAN ISLAM AL MARUF — Dibuat untuk demo. Untuk produksi gunakan PHP + MySQL dan enkripsi suara.</footer>
+  </div>
+
+  <script>
+    // Demo data
+    const defaultCandidates = [
+      {id:1,name:'Rizky Pratama',desc:'Visi: Transparansi',img:'https://picsum.photos/seed/1/400/300',votes:0},
+      {id:2,name:'Siti Nurhayati',desc:'Visi: Pendidikan',img:'https://picsum.photos/seed/2/400/300',votes:0},
+      {id:3,name:'Andi Saputra',desc:'Visi: Infrastruktur',img:'https://picsum.photos/seed/3/400/300',votes:0}
+    ];
+
+    // State stored in localStorage for demo
+    const stateKey = 'evote_demo_state_v1';
+    function loadState(){
+      const raw = localStorage.getItem(stateKey);
+      if(!raw) return {voters:[],candidates:defaultCandidates,period:'2025',votes:{}};
+      return JSON.parse(raw);
+    }
+    function saveState(s){localStorage.setItem(stateKey,JSON.stringify(s));}
+
+    let state = loadState();
+
+    // UI helpers
+    function $(sel){return document.querySelector(sel)}
+    function $all(sel){return document.querySelectorAll(sel)}
+
+    function renderStats(){
+      const total = state.voters.length;
+      const voted = Object.keys(state.votes||{}).length;
+      $('#totalVoters').innerText = total;
+      $('#votedCount').innerText = voted;
+      $('#remaining').innerText = total - voted;
+    }
+
+    function renderCandidates(){
+      const container = $('#candidates'); container.innerHTML='';
+      state.candidates.forEach(c=>{
+        const div = document.createElement('div'); div.className='candidate';
+        div.innerHTML = `<img src="${c.img}" alt="${c.name}"><div style="font-weight:700;margin-top:8px">${c.name}</div><div class="muted">${c.desc}</div><div style="margin-top:10px"><button class="btn" onclick="vote(${c.id})">Pilih</button></div>`;
+        container.appendChild(div);
+      });
+    }
+
+    function renderVoteList(){
+      const container = $('#voteList'); container.innerHTML='';
+      state.candidates.forEach(c=>{
+        const div = document.createElement('div'); div.className='candidate';
+        div.innerHTML = `<img src="${c.img}" alt="${c.name}"><div style="font-weight:700;margin-top:8px">${c.name}</div><div class="muted">${c.desc}</div><div style="margin-top:10px"><button class="btn" onclick="castVote(${c.id})">Berikan Suara</button></div>`;
+        container.appendChild(div);
+      });
+    }
+
+    function renderResults(){
+      const container = $('#resultsList'); container.innerHTML='';
+      const totalVotes = Object.values(state.votes||{}).length;
+      state.candidates.forEach(c=>{
+        const count = Object.values(state.votes||{}).filter(v=>v==c.id).length;
+        const pct = totalVotes?Math.round((count/totalVotes)*100):0;
+        const div = document.createElement('div'); div.className='card'; div.style.marginBottom='8px';
+        div.innerHTML = `<div style="display:flex;gap:12px;align-items:center"><img src="${c.img}" style="width:84px;height:64px;object-fit:cover;border-radius:8px"><div style="flex:1"><div style="font-weight:700">${c.name}</div><div class="muted">${c.desc}</div></div><div style="text-align:right"><div style="font-weight:800;font-size:18px">${count} suara</div><div class="muted">${pct}%</div></div></div>`;
+        container.appendChild(div);
+      });
+    }
+
+    function renderVoters(){
+      const list = $('#voterList'); list.innerHTML='';
+      state.voters.forEach((v,i)=>{
+        const item = document.createElement('div'); item.className='card'; item.style.marginBottom='8px';
+        const voted = state.votes && state.votes[v.id];
+        item.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-weight:700">${v.name}</div><div class="muted">ID: ${v.id} - ${voted?'<span style=color:var(--accent)>Sudah Memilih</span>':'Belum Memilih'}</div></div><div><button class="btn" onclick="removeVoter('${v.id}')">Hapus</button></div></div>`;
+        list.appendChild(item);
+      });
+    }
+
+    // Actions
+    function addVoter(){
+      const name = $('#voterName').value.trim(); if(!name) return alert('Masukkan nama pemilih');
+      const id = 'V'+Date.now(); state.voters.push({id,name}); saveState(state); $('#voterName').value=''; renderAll();
+    }
+    function removeVoter(id){ state.voters = state.voters.filter(v=>v.id!==id); if(state.votes && state.votes[id]) delete state.votes[id]; saveState(state); renderAll(); }
+    function vote(id){navigateTo('vote'); window.scrollTo({top:0,behavior:'smooth'});}
+
+    function castVote(candidateId){
+      const user = prompt('Masukkan ID Pemilih Anda:'); if(!user) return;
+      const found = state.voters.find(v=>v.id===user);
+      if(!found) return alert('ID pemilih tidak ditemukan. Silakan mendaftar di menu Daftar Pemilih.');
+      if(state.votes && state.votes[user]) return alert('Anda sudah memberikan suara.');
+      state.votes = state.votes||{}; state.votes[user]=candidateId; saveState(state); alert('Terima kasih, suara Anda berhasil direkam.'); renderAll();
+    }
+
+    function saveSettings(){ state.period = $('#period').value||state.period; saveState(state); alert('Disimpan'); }
+
+    function removeAllVotes(){ if(!confirm('Hapus semua suara?')) return; state.votes={}; saveState(state); renderAll(); }
+
+    // Navigation
+    $all('.nav button').forEach(b=>b.addEventListener('click',e=>{ $all('.nav button').forEach(x=>x.classList.remove('active')); e.target.classList.add('active'); navigateTo(e.target.dataset.page); }));
+    function navigateTo(page){ $all('.page').forEach(p=>p.style.display='none'); const el = $('#'+page); if(el) el.style.display='block'; }
+
+    // Wire buttons
+    $('#addVoter').addEventListener('click',addVoter);
+    $('#saveSettings').addEventListener('click',saveSettings);
+    $('#loginBtn').addEventListener('click',()=>{ const name = prompt('Masukkan nama Anda:') || 'Tamu'; $('#userName').innerText = name; });
+
+    // Initial render
+    function renderAll(){ renderStats(); renderCandidates(); renderVoteList(); renderResults(); renderVoters(); }
+    renderAll();
+
+  </script>
+</body>
+</html>
